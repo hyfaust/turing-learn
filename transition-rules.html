@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transition Rules Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="transition-rules.css">
+</head>
+<body>
+    <div class="container rules-page">
+        <header class="header">
+            <h1>🧩 Transition Rules Editor</h1>
+            <p class="subtitle">Build, inspect, import, and export Turing machine transition presets.</p>
+        </header>
+
+        <main class="rules-layout">
+            <section class="panel editor-panel">
+                <h2>Preset Details</h2>
+                <div class="meta-grid">
+                    <label>
+                        <span>Name</span>
+                        <input id="preset-name" type="text" placeholder="Untitled Transition Rules">
+                    </label>
+                    <label>
+                        <span>Initial State</span>
+                        <input id="preset-initial-state" type="text" placeholder="q0">
+                    </label>
+                    <label class="meta-wide">
+                        <span>Description</span>
+                        <input id="preset-description" type="text" placeholder="Optional description">
+                    </label>
+                    <label class="meta-wide">
+                        <span>Tape</span>
+                        <input id="preset-tape" type="text" placeholder="B">
+                    </label>
+                    <label class="meta-wide">
+                        <span>Halting States</span>
+                        <input id="preset-halting-states" type="text" placeholder="q_halt">
+                    </label>
+                </div>
+
+                <div class="table-toolbar">
+                    <button id="new-template-btn" class="btn btn-secondary">New Template</button>
+                    <button id="add-rule-btn" class="btn btn-secondary">+ Add Rule</button>
+                    <button id="clear-rules-btn" class="btn btn-secondary">Clear Rules</button>
+                    <button id="import-rules-btn" class="btn btn-secondary">Import JSON</button>
+                    <button id="export-rules-btn" class="btn btn-success">Export JSON</button>
+                    <button id="copy-rules-btn" class="btn btn-primary">Copy JSON</button>
+                    <input id="rules-file-input" type="file" accept="application/json,.json" class="hidden">
+                </div>
+
+                <div class="rules-table-wrap">
+                    <table class="rules-table">
+                        <thead>
+                            <tr>
+                                <th>Current State</th>
+                                <th>Read Symbol</th>
+                                <th>Next State</th>
+                                <th>Write Symbol</th>
+                                <th>Move</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rules-body"></tbody>
+                    </table>
+                </div>
+
+                <p id="rules-status" class="status-message">Ready.</p>
+            </section>
+
+            <aside class="panel preview-panel">
+                <h2>Preview</h2>
+                <div class="summary-card">
+                    <div><span class="summary-label">Initial State</span><span id="summary-state" class="summary-value">—</span></div>
+                    <div><span class="summary-label">Tape</span><span id="summary-tape" class="summary-value">—</span></div>
+                    <div><span class="summary-label">Halting States</span><span id="summary-halting-states" class="summary-value">—</span></div>
+                    <div><span class="summary-label">Transitions</span><span id="summary-transitions" class="summary-value">—</span></div>
+                    <div><span class="summary-label">JSON Chars</span><span id="summary-chars" class="summary-value">—</span></div>
+                </div>
+                <pre class="json-preview"><code id="rules-preview"></code></pre>
+                <p class="panel-copy">Tab through the last cell of the last row to create a new rule immediately.</p>
+            </aside>
+        </main>
+
+        <footer class="footer">
+            <p><a href="index.html">← Back to Turing Machine Explorer</a></p>
+        </footer>
+    </div>
+
+    <script src="transition-rules.js"></script>
+</body>
+</html>

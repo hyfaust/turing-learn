@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turing Machine Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🧮 Turing Machine Explorer</h1>
+            <p class="subtitle">An Interactive Platform for Learning Computability Theory</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar -->
+            <aside class="sidebar">
+                <div class="panel">
+                    <h3>📖 Built-in Examples</h3>
+                    <select id="example-select">
+                        <option value="">-- Select an Example --</option>
+                        <option value="binary-increment">Binary Increment (101→110)</option>
+                        <option value="palindrome">Palindrome Detector</option>
+                        <option value="unary-addition">Unary Addition (11+11→1111)</option>
+                        <option value="string-doubler">String Doubler (aa#aa)</option>
+                    </select>
+                </div>
+
+                <div class="panel">
+                    <h3>🛠 Transition Rules Editor</h3>
+                    <p class="panel-copy">Open the standalone editor for import/export, preview highlighting, and keyboard-friendly rule entry.</p>
+                    <a class="btn btn-secondary" href="transition-rules.html">Open Editor</a>
+                </div>
+            </aside>
+
+            <!-- Main Area -->
+            <main class="main-area">
+                <!-- Visualization Canvas -->
+                <section class="canvas-section">
+                    <h2>Tape Visualization</h2>
+                    <canvas id="tape-canvas" width="800" height="200"></canvas>
+                    <div class="status-display">
+                        <div class="status-item">
+                            <span class="label">Current State:</span>
+                            <span id="current-state" class="value">q₀</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">Head Position:</span>
+                            <span id="head-position" class="value">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">Steps:</span>
+                            <span id="step-count" class="value">0</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="label">Status:</span>
+                            <span id="machine-status" class="value">Ready</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Control Panel -->
+                <section class="control-section">
+                    <div class="tape-editor">
+                        <h3>📝 Tape Input</h3>
+                        <input type="text" id="tape-input" placeholder="Enter tape symbols (e.g., 1 0 1 B)" value="1 0 1 B">
+                        <button id="load-tape-btn" class="btn btn-secondary">Load Tape</button>
+                        <button id="clear-tape-btn" class="btn btn-secondary">Clear</button>
+                    </div>
+
+                    <div class="execution-controls">
+                        <button id="step-btn" class="btn btn-primary">⏭ Step</button>
+                        <button id="run-btn" class="btn btn-success">▶ Run</button>
+                        <button id="pause-btn" class="btn btn-warning" disabled>⏸ Pause</button>
+                        <button id="reset-btn" class="btn btn-danger">↺ Reset</button>
+                    </div>
+
+                    <div class="speed-control">
+                        <label for="speed-slider">Execution Speed:</label>
+                        <input type="range" id="speed-slider" min="100" max="2000" value="500">
+                        <span id="speed-value">500ms</span>
+                    </div>
+                </section>
+
+                <!-- Transition Rules Editor -->
+                <section class="rules-section">
+                    <h3>⚙️ Transition Rules δ(q, a) → (q', b, D)</h3>
+                    <div class="rules-editor">
+                        <table id="rules-table">
+                            <thead>
+                                <tr>
+                                    <th>Current State</th>
+                                    <th>Read Symbol</th>
+                                    <th>Next State</th>
+                                    <th>Write Symbol</th>
+                                    <th>Move</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rules-body">
+                                <!-- Rules will be added here dynamically -->
+                            </tbody>
+                        </table>
+                        <div class="rules-actions">
+                            <button id="add-rule-btn" class="btn btn-secondary">+ Add Rule</button>
+                            <button id="clear-rules-btn" class="btn btn-secondary">Clear All Rules</button>
+                            <button id="import-rules-btn" class="btn btn-secondary">Import Rules</button>
+                            <button id="export-rules-btn" class="btn btn-success">Export Rules</button>
+                            <input type="file" id="rules-import-input" accept="application/json,.json" class="hidden">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Execution Log -->
+                <section class="log-section">
+                    <h3>📋 Execution Log</h3>
+                    <div id="execution-log" class="log-container">
+                        <div class="log-entry"><span class="log-time">[Start]</span> Machine initialized and ready.</div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🎓 Turing Machine Explorer | Learn Computability Theory Through Interaction</p>
+        </footer>
+    </div>
+
+    <script src="transition-rules.js"></script>
+    <script src="turing-machine.js"></script>
+</body>
+</html>
